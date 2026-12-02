@@ -19,7 +19,7 @@ public class CartPage extends BasePage {
     private static final By QUANTITY_INPUT = By.cssSelector("input.qty-input");
     private static final By LINE_TOTAL = By.cssSelector("span.product-subtotal");
     private static final By UPDATE_CART_BUTTON = By.cssSelector("input[name='updatecart']");
-    private static final By SUB_TOTAL = By.cssSelector("table.cart-total tr.order-subtotal span.product-price");
+    private static final By SUB_TOTAL = By.Xpath("//span[text()='Sub-Total:']/../following-sibling::td/span/span");
     private static final By COUPON_INPUT = By.cssSelector("input[name='discountcouponcode']");
     private static final By APPLY_COUPON_BUTTON = By.cssSelector("input[name='applydiscountcouponcode']");
     private static final By COUPON_MESSAGE = By.cssSelector("div.coupon-box div.message, div.discount-box div.message");
