@@ -3,7 +3,7 @@ package utils;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.TimeoutException;
+import org.openqa.selenium.TimeoutException;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;

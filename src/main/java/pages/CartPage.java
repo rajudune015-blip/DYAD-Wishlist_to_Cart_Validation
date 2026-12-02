@@ -19,7 +19,7 @@ public class CartPage extends BasePage {
     private static final By QUANTITY_INPUT = By.cssSelector("input.qty-input");
     private static final By LINE_TOTAL = By.cssSelector("span.product-subtotal");
     private static final By UPDATE_CART_BUTTON = By.cssSelector("input[name='updatecart']");
-    private static final By SUB_TOTAL = By.Xpath("//span[text()='Sub-Total:']/../following-sibling::td/span/span");
+    private static final By SUB_TOTAL = By.xpath("//span[text()='Sub-Total:']/../following-sibling::td/span/span");
     private static final By COUPON_INPUT = By.cssSelector("input[name='discountcouponcode']");
     private static final By APPLY_COUPON_BUTTON = By.cssSelector("input[name='applydiscountcouponcode']");
     private static final By COUPON_MESSAGE = By.cssSelector("div.coupon-box div.message, div.discount-box div.message");
@@ -34,7 +34,7 @@ public class CartPage extends BasePage {
             items.add(new CartItem(
                     row.findElement(PRODUCT_NAME).getText().trim(),
                     PriceParser.parse(row.findElement(UNIT_PRICE).getText()),
-                    Integer.parseInt(row.findElement(QUANTITY_INPUT).getAttribute("value").trim()),
+                    Integer.parseInt(row.findElement(QUANTITY_INPUT).getDomProperty("value").trim()),
                     PriceParser.parse(row.findElement(LINE_TOTAL).getText())));
         }
         return items;

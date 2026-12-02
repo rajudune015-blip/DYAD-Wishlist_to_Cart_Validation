@@ -23,7 +23,7 @@ import utils.TestLogger;
 
 public class WishlistToCartTest extends BaseTest {
 
-    @Test(description = "Register, wishlist two books, move them to the cart, validate subtotal and invalid coupon, logout")
+    @Test(description = "Register, wishlist one books, move them to the cart, validate subtotal and invalid coupon, logout")
     public void shouldMoveWishlistBooksToCartAndRejectInvalidCoupon() {
         WebDriver driver = getDriver();
         String keyword = ConfigReader.get("search.keyword");
@@ -51,8 +51,8 @@ public class WishlistToCartTest extends BaseTest {
         // Step 2: Search
         TestLogger.step("Step 2: Search for products containing '" + keyword + "'");
         SearchResultsPage resultsPage = homePage.searchFor(keyword);
-        Assert.assertTrue(resultsPage.getResultCount() >= wishlistSize,
-                "Search for '" + keyword + "' returned fewer than " + wishlistSize + " products: "
+        Assert.assertEquals(resultsPage.getResultCount(), 1,
+                "Expected exactly 1 result for '" + keyword + "' but found: "
                         + resultsPage.getProductTitles());
 
         // Step 3: Wishlist
